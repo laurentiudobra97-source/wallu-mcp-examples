@@ -1,5 +1,7 @@
 # Wallu.ai MCP Examples — AI Video Editing, Blender 3D, Social Publishing & Email Automation
 
+[![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white&style=for-the-badge)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Wallu.ai&connectorUrl=https%3A%2F%2Fwallu.ai%2Fapi%2Fv1%2Fmcp)
+
 Official prompt blueprints, configuration snippets, and working workflows for connecting **Claude Desktop**, **Claude Code**, **Cursor**, **Windsurf**, and **Google Antigravity** to **[Wallu.ai](https://wallu.ai)** via **Model Context Protocol (MCP)**.
 
 Unlike black-box AI video generators that output locked 5-second clips you cannot fix, **Wallu.ai MCP** writes directly to a **real, multi-track browser video timeline** (`1080x1920`, `1920x1080`, up to `4K @ 60fps`) — so AI builds 95% of your edit (scenes, lip-sync, 13,000+ keyframes, voiceover, auto-ducked ambient music, captions, SFX) and you can still adjust every single layer by hand.
