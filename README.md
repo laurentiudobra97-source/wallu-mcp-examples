@@ -1,65 +1,52 @@
-# Wallu.ai MCP — AI Agent Video Editor, Blender 3D & Marketing Automation
+# Wallu.ai MCP Examples — AI Video Editing, Blender 3D, Social Publishing & Email Automation
 
-[![Wallu.ai](https://img.shields.io/badge/Website-wallu.ai-FF5A1F?style=flat-square)](https://wallu.ai)
-[![MCP Docs](https://img.shields.io/badge/Docs-Claude%20%2B%20MCP-111111?style=flat-square)](https://wallu.ai/docs/claude)
-[![Free Browser Editor](https://img.shields.io/badge/Pro%20Editor-No%20Login%20Required-10B981?style=flat-square)](https://wallu.ai/solutions/ai-editor)
+Official prompt blueprints, configuration snippets, and working workflows for connecting **Claude Desktop**, **Claude Code**, **Cursor**, **Windsurf**, and **Google Antigravity** to **[Wallu.ai](https://wallu.ai)** via **Model Context Protocol (MCP)**.
 
-Official community examples, prompt recipes, and MCP setup configs for **[Wallu.ai](https://wallu.ai)** — letting **Claude**, **Antigravity**, **Cursor**, or any Model Context Protocol (MCP) agent directly control a browser-based multi-track video editor, local Blender 3D renders, multi-platform social publishing, SEO audits, and email campaigns from plain English.
+Unlike black-box AI video generators that output locked 5-second clips you cannot fix, **Wallu.ai MCP** writes directly to a **real, multi-track browser video timeline** (`1080x1920`, `1920x1080`, up to `4K @ 60fps`) — so AI builds 95% of your edit (scenes, lip-sync, 13,000+ keyframes, voiceover, auto-ducked ambient music, captions, SFX) and you can still adjust every single layer by hand.
 
----
-
-## What You Can Automate via Wallu.ai MCP
-
-- **Pro Video Editor Control (`100+` tools):** Create timelines, generate or import clips, rig & lip-sync 2D characters, add animated captions, keyframes, transitions, voiceovers, music ducking, SFX, and render 1080p MP4s in your browser.
-- **Claude / Agent + Local Blender 3D Pipeline:** Connect your local Blender instance (`blender_connect`, `blender_run`, `blender_look`, `blender_render`) so your AI agent builds lit 3D scenes and drops rendered footage directly onto the Wallu timeline.
-- **Multi-Platform Publishing:** Publish or schedule rendered videos straight to **YouTube**, **TikTok**, **Instagram**, **Facebook**, **LinkedIn**, and **Pinterest** (`publish_video`, `list_social_accounts`).
-- **SEO & AI Search Audits:** Query Google Search Console opportunities, content gaps, technical crawl issues, and AI visibility citations (`seo_overview`, `seo_search_data`, `seo_opportunities`, `seo_ai_visibility`).
-- **Email Campaigns (Wallu Reach):** Draft, preview, test-send, and schedule email campaigns (`email_setup`, `compose_email`, `send_test_email`).
+> **Free browser video editor (no watermark):** [wallu.ai/solutions/ai-editor](https://wallu.ai/solutions/ai-editor)  
+> **MCP Setup Guide (30 seconds):** [wallu.ai/docs/claude](https://wallu.ai/docs/claude)  
+> **Plans (starts at $4.99/mo · 7-day free trial, cancel anytime):** [wallu.ai/pricing](https://wallu.ai/pricing)
 
 ---
 
-## Quick Start (Connect in 60 Seconds)
+## 30-Second Setup
 
-1. Open the free browser editor at **[wallu.ai/solutions/ai-editor](https://wallu.ai/solutions/ai-editor)** (basic browser editing requires **no login and no watermark**; sign in with a free account to authorize MCP).
-2. Add the Wallu MCP endpoint to your MCP client:
+### Claude Desktop / Claude.ai Connectors
+1. Open **Claude → Settings → Connectors → Add Custom Connector**.
+2. Paste the Wallu.ai remote MCP URL:
+   ```
+   https://wallu.ai/api/v1/mcp
+   ```
+3. Click **Connect** and sign in with your Wallu.ai account (OAuth 2.1 — zero API keys to copy).
+4. Open [Wallu Pro Editor](https://wallu.ai/pro-editor) in Chrome and prompt Claude directly!
 
-```json
-{
-  "mcpServers": {
-    "wallu": {
-      "url": "https://wallu.ai/api/v1/mcp"
-    }
-  }
-}
-```
-
-3. Authenticate via OAuth when prompted, open a Wallu Pro Editor tab in your browser, and ask your agent to inspect the timeline (`list_editors` → `get_timeline`).
-
-Full setup guide: **[wallu.ai/docs/claude](https://wallu.ai/docs/claude)**
+### Claude Code / Cursor / Windsurf (`mcpServers` JSON)
+See [`configs/mcp-config.json`](./configs/mcp-config.json).
 
 ---
 
-## Included Recipes
+## Included Workflows & Examples
 
-| Recipe | What It Builds | File |
-| :--- | :--- | :--- |
-| **1. Vertical Short From 1 Prompt** | 40-second 9:16 Short with voiceover, kinetic captions, SFX, ducked music & 4-platform publish | [`examples/01-hormozi-short-from-prompt.md`](examples/01-hormozi-short-from-prompt.md) |
-| **2. AI + Local Blender 3D Scene** | Lit 3D scene built via Python in Blender, inspected by the agent, rendered & layered into Wallu | [`examples/02-claude-blender-3d-scene.md`](examples/02-claude-blender-3d-scene.md) |
-| **3. Long Video → Auto-Clip & Schedule** | Turning YouTube/podcast episodes into vertical Shorts with captions and cross-platform scheduling | [`examples/03-auto-clip-and-schedule.md`](examples/03-auto-clip-and-schedule.md) |
+| # | Example | What It Does | File |
+|---|---|---|---|
+| 1 | **1-Prompt Animated Vertical Short** | 4 candlelit 3D parallax scenes, 16 individually animated flame rigs (`13,000+` keyframes), 185 auto lip-sync swaps, synced captions, auto-ducked ambient music | [`examples/01-animated-short-workflow.md`](./examples/01-animated-short-workflow.md) |
+| 2 | **AI Video Clipper + Multi-Channel Auto-Publish** | Turn a long YouTube video into captioned vertical Shorts and publish to YouTube, TikTok, Instagram, and Facebook in one command | [`examples/02-auto-clip-and-publish.md`](./examples/02-auto-clip-and-publish.md) |
+| 3 | **Blender 3D Bridge over MCP** | Let Claude generate, inspect (`blender_look`), light, and render 3D Blender scenes straight onto your Wallu video timeline | [`examples/03-blender-3d-to-timeline.md`](./examples/03-blender-3d-to-timeline.md) |
+| 4 | **SEO Audit + 1-Click Fix Pipeline** | Audit Google Search Console impressions, AI visibility citations, and meta tags via `seo_overview`, `seo_issues`, and `seo_opportunities` | [`examples/04-seo-audit-mcp.md`](./examples/04-seo-audit-mcp.md) |
+| 5 | **Wallu Reach Segmented Email Campaign** | Preview and send segmented email campaigns (`compose_email` → `send_test_email` → `send_email`) with open/click tracking | [`examples/05-reach-email-campaign.md`](./examples/05-reach-email-campaign.md) |
 
 ---
 
-## Links
+## Key MCP Tools Exposed by Wallu.ai
 
-- **Homepage:** https://wallu.ai
-- **Free Online Video Editor (No Login):** https://wallu.ai/solutions/ai-editor
-- **AI Video Clipping Tool:** https://wallu.ai/solutions/video-clipper
-- **AI Animated Videos & 3D:** https://wallu.ai/animated-videos
-- **Claude + Blender + MCP Documentation:** https://wallu.ai/docs/claude
-- **Discord Community:** https://discord.gg/vTz7Crk4Xm
+- **Pro Video Editor:** `make_scene`, `scene_camera`, `add_media_clip`, `add_keyframes` (up to 20,000 keyframes/call), `lip_sync`, `add_voiceover`, `add_music`, `duck_music`, `add_sound_effect`, `add_text`, `add_captions`, `get_frame`, `save_checkpoint`, `render_video`
+- **Blender 3D Bridge:** `blender_connect`, `blender_run`, `blender_look`, `blender_render`
+- **Social Publishing:** `list_social_accounts`, `publish_video`, `confirm_publish`, `create_social_post`, `publish_post`
+- **SEO & AI Visibility:** `seo_overview`, `seo_issues`, `seo_search_data`, `seo_opportunities`, `seo_ai_visibility`, `seo_fix_page`
+- **Email Marketing (Wallu Reach):** `email_setup`, `compose_email`, `send_test_email`, `send_email`, `email_status`, `get_campaign`
 
-*(Wallu.ai is an independent AI platform for video studio, omni-channel customer support, and email marketing; not affiliated with wallubot.com.)*
+---
 
 ## License
-
-MIT — see [`LICENSE`](LICENSE).
+MIT — built by [Wallu.ai](https://wallu.ai).

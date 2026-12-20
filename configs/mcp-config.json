@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "wallu": {
+      "url": "https://wallu.ai/api/v1/mcp"
+    }
+  }
+}
